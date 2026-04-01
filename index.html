@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Kunjaah | My Eternal Love 💗</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700;800&family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #fff0f7, #ffe4f0, #ffd6e8);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 40%, rgba(255, 180, 200, 0.3) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(255, 140, 170, 0.25) 0%, transparent 60%);
+      animation: bgShift 12s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes bgShift {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.05); }
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      font-size: 1.3rem;
+      animation: floatHeartPremium linear forwards;
+      filter: drop-shadow(0 0 5px rgba(255, 100, 130, 0.5));
+    }
+    @keyframes floatHeartPremium {
+      0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0.9; }
+      100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 120, 160, 0.4), rgba(255, 160, 190, 0.1));
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 25s ease-in-out infinite;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(3%, 2%) scale(1.1); }
+    }
+
+    .center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      border-radius: 60px;
+      padding: 44px 36px;
+      box-shadow: 0 40px 70px rgba(255, 80, 120, 0.25), 0 0 0 1px rgba(255, 200, 220, 0.8);
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      animation: cardFloat 0.8s ease-out;
+    }
+    @keyframes cardFloat {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      z-index: 20;
+      animation: screenEnter 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .screen.active { display: flex; }
+    @keyframes screenEnter {
+      from { opacity: 0; transform: scale(0.96) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #e65c8c, #ff85b3, #ff5a8c, #ff9bc0);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #5a3a48;
+      font-weight: 400;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin: 24px 0 8px;
+    }
+    input {
+      width: 100%;
+      padding: 18px 24px 18px 52px;
+      border-radius: 60px;
+      border: 2px solid rgba(255, 100, 130, 0.3);
+      background: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+      color: #c43a62;
+    }
+    input:focus {
+      outline: none;
+      border-color: #ff85b3;
+      box-shadow: 0 0 0 5px rgba(255, 133, 179, 0.2);
+      transform: scale(1.01);
+    }
+    .input-icon {
+      position: absolute;
+      left: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff85b3;
+      font-size: 1.2rem;
+    }
+
+    .btn, .menu-btn {
+      width: 100%;
+      padding: 16px 28px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(105deg, #ff7aa8, #ff4f82);
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 8px 22px rgba(255, 79, 130, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after, .menu-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .btn:hover::after, .menu-btn:hover::after { opacity: 1; }
+    .btn:hover, .menu-btn:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(105deg, #ff8db8, #ff6290);
+      box-shadow: 0 15px 30px rgba(255, 79, 130, 0.5);
+    }
+
+    .menu-card {
+      background: rgba(255, 250, 252, 0.97);
+      backdrop-filter: blur(20px);
+      border-radius: 60px;
+      padding: 44px 34px;
+      border: 1px solid rgba(255, 170, 200, 0.8);
+    }
+    .menu-btn {
+      background: linear-gradient(105deg, #ff7aa8, #ff4f82);
+      margin-top: 16px;
+      font-weight: 600;
+    }
+
+    .time-widget-premium {
+      background: linear-gradient(135deg, #fff5f9, #ffeef5);
+      border-radius: 48px;
+      padding: 22px 20px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 120, 150, 0.4);
+      box-shadow: 0 8px 25px rgba(255, 100, 130, 0.12);
+    }
+    .celebration-badge {
+      display: inline-block;
+      background: linear-gradient(105deg, #ff7aa8, #ff4f82);
+      padding: 6px 16px;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .day-date-large {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #e65c8c;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .indian-time-large {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ff5a8c;
+      font-family: 'Poppins', sans-serif;
+      letter-spacing: 1px;
+      background: rgba(255, 90, 140, 0.08);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 40px;
+    }
+    .time-detail-premium {
+      font-size: 0.7rem;
+      color: #b87a98;
+      margin-top: 12px;
+    }
+    .counter-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+    .counter-item-premium {
+      text-align: center;
+      background: white;
+      padding: 10px 12px;
+      border-radius: 28px;
+      min-width: 70px;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid #ffe0ea;
+    }
+    .counter-number-premium {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: 'Poppins', sans-serif;
+      color: #e65c8c;
+      line-height: 1;
+    }
+    .counter-label-premium {
+      font-size: 0.65rem;
+      color: #b87a98;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .premium-image {
+      width: 100%;
+      border-radius: 40px;
+      margin: 20px 0;
+      box-shadow: 0 20px 35px rgba(255, 80, 120, 0.2);
+      border: 2px solid rgba(255, 200, 220, 0.8);
+      object-fit: cover;
+      max-height: 280px;
+      transition: transform 0.4s;
+    }
+    .premium-image:hover { transform: scale(1.01); }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      border-radius: 40px;
+      overflow: hidden;
+      margin: 20px 0;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
+      background: #000;
+      aspect-ratio: 9 / 16;
+      max-height: 500px;
+    }
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: none;
+    }
+    .video-controls {
+      position: absolute;
+      bottom: 10px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 40px;
+      width: fit-content;
+      margin: 0 auto;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .video-container:hover .video-controls { opacity: 1; }
+    .video-controls button {
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 30px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 0.7rem;
+      color: #ff5a8c;
+      font-weight: 600;
+    }
+
+    .timer-bar-premium {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 120, 150, 0.2);
+      border-radius: 4px;
+      margin: 20px 0 18px;
+      overflow: hidden;
+    }
+    .timer-progress {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff85b3, #ff4f82);
+      animation: countdown 7s linear forwards;
+      border-radius: 4px;
+    }
+    @keyframes countdown { from { width: 100%; } to { width: 0%; } }
+
+    .memory-text-premium {
+      font-size: 0.9rem;
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f5, #ffe8f0);
+      padding: 14px 18px;
+      border-radius: 40px;
+      color: #c45a82;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 235, 245, 0.96);
+      backdrop-filter: blur(20px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .popup-card {
+      background: white;
+      padding: 40px 32px;
+      border-radius: 56px;
+      text-align: center;
+      max-width: 380px;
+      border: 1px solid #ffd0e5;
+      animation: popupEnter 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      margin: 20px;
+    }
+    @keyframes popupEnter {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .popup-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+    .highlight-text {
+      background: linear-gradient(135deg, #ffd9e8, #ffeef5);
+      padding: 12px;
+      border-radius: 28px;
+      margin: 15px 0;
+      font-size: 0.9rem;
+      color: #c45a82;
+    }
+
+    .letter-box {
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 8px;
+      margin: 15px 0;
+    }
+    .letter-box::-webkit-scrollbar { width: 4px; }
+    .letter-box::-webkit-scrollbar-track { background: #ffe4ef; border-radius: 10px; }
+    .letter-box::-webkit-scrollbar-thumb { background: #ffb0c8; border-radius: 10px; }
+
+    .special-footer {
+      margin-top: 28px;
+      font-size: 0.7rem;
+      color: #c97a9a;
+      border-top: 1px dashed rgba(255, 100, 130, 0.4);
+      padding-top: 18px;
+    }
+
+    @media (max-width: 500px) {
+      .card, .menu-card { padding: 32px 24px; }
+      h2 { font-size: 2.2rem; }
+      .indian-time-large { font-size: 1rem; }
+      .day-date-large { font-size: 1.2rem; }
+      .counter-number-premium { font-size: 1.2rem; }
+      .counter-item-premium { min-width: 55px; padding: 6px 8px; }
+      .counter-label-premium { font-size: 0.55rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-animation"></div>
+<div id="heartContainer" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1;"></div>
+<div class="glow-orb" style="width: 500px; height: 500px; top: -150px; right: -100px;"></div>
+<div class="glow-orb" style="width: 420px; height: 420px; bottom: -100px; left: -80px; animation-duration: 20s;"></div>
+
+<!-- Password Screen -->
+<div id="password" class="center">
+  <div class="card">
+    <i class="fas fa-heart" style="font-size: 3rem; color: #ff6b9d; margin-bottom: 15px; animation: heartbeat 1.2s ease-in-out infinite;"></i>
+    <style>@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}</style>
+    <h2>kunjaah</h2>
+    <p style="margin-bottom: 18px;">a sanctuary crafted for you 💗</p>
+    <div class="input-wrapper">
+      <i class="fas fa-key input-icon"></i>
+      <input id="pass" type="password" placeholder="enter the sacred code">
+    </div>
+    <button class="btn" onclick="checkPassword()"><i class="fas fa-unlock-alt"></i> unlock my heart</button>
+    <div class="special-footer" style="border: none; margin-top: 20px;">✨ forever yours ✨</div>
+  </div>
+</div>
+
+<!-- Loading -->
+<div id="loading" class="center" style="display:none;">
+  <div class="card">
+    <div class="premium-loader" style="display: flex; flex-direction: column; align-items: center; gap: 28px;">
+      <div class="ring-loader" style="position: relative; width: 90px; height: 90px;">
+        <svg viewBox="0 0 100 100" style="width:100%; height:100%; animation: spinRing 1.2s linear infinite;">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,100,140,0.2)" stroke-width="3"/>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#grad)" stroke-width="3" stroke-dasharray="70 210" stroke-linecap="round"/>
+          <defs><linearGradient id="grad"><stop offset="0%" stop-color="#ff7aa8"/><stop offset="100%" stop-color="#ff4f82"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="loader-text-premium" style="font-family:'Dancing Script'; font-size:1.4rem; color:#ff6d98;">weaving our moments...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Welcome Popup -->
+<div id="welcomePopup" class="popup-overlay">
+  <div class="popup-card">
+    <i class="fas fa-sparkles" style="font-size: 2.5rem; color: #ff85b3; margin-bottom: 12px;"></i>
+    <h3 style="font-family:'Dancing Script'; font-size: 2rem; color: #e65c8c;">my love 💕</h3>
+    <p>welcome to your special place. every word is for you.</p>
+    <button class="btn" onclick="enterMenu()" style="margin-top: 20px;">enter the dream <i class="fas fa-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- Main Menu -->
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <h2>✨ my beautiful kunjaah ✨</h2>
+    
+    <div class="time-widget-premium">
+      <div class="celebration-badge"><i class="fas fa-heart"></i> every moment with you <i class="fas fa-heart"></i></div>
+      <div class="day-date-large" id="dayDateDisplay">🌸 loading...</div>
+      <div class="indian-time-large" id="indianTimeDisplay">🕰️ --:--:-- IST</div>
+      <div class="counter-row">
+        <div class="counter-item-premium"><div class="counter-number-premium" id="daysCount">0</div><div class="counter-label-premium">Days</div></div>
+        <div class="counter-item-premium"><div class="counter-number-premium" id="hoursCount">0</div><div class="counter-label-premium">Hours</div></div>
+        <div class="counter-item-premium"><div class="counter-number-premium" id="minutesCount">0</div><div class="counter-label-premium">Mins</div></div>
+        <div class="counter-item-premium"><div class="counter-number-premium" id="secondsCount">0</div><div class="counter-label-premium">Secs</div></div>
+      </div>
+      <div class="time-detail-premium">✨ forever counting the blessings you bring ✨</div>
+    </div>
+    
+    <button class="menu-btn" onclick="openPage('letter')"><i class="fas fa-envelope-open-heart"></i> a letter for you 💌</button>
+    <button class="menu-btn" onclick="openPage('proposal')"><i class="fas fa-ring"></i> our promise 💍</button>
+    <button class="menu-btn" onclick="openPage('eyes')"><i class="fas fa-moon"></i> your eyes 🌙</button>
+    <button class="menu-btn" onclick="openPage('moments')"><i class="fas fa-moon-stars"></i> moments with you ✨</button>
+    <button class="menu-btn" onclick="openPage('last')"><i class="fas fa-hourglass-heart"></i> 7 minutes with you ⏳</button>
+    <div class="special-footer">💖 you are my greatest treasure 💖</div>
+  </div>
+</div>
+
+<!-- Letter Page - Completely New & Expanded -->
+<div id="letter" class="screen">
+  <div class="card">
+    <h2>💌 to my soulmate 💌</h2>
+    <div class="letter-box">
+      <div id="letterText" style="white-space: pre-line; font-family:'Poppins', sans-serif; font-size: 0.94rem; text-align: left;"></div>
+    </div>
+    <button class="btn" onclick="back()"><i class="fas fa-arrow-left"></i> back to menu</button>
+  </div>
+</div>
+
+<!-- Proposal Page - Completely New & Expanded -->
+<div id="proposal" class="screen">
+  <div class="card">
+    <h2>💍 the moment we became us 💍</h2>
+    <img class="premium-image" src="https://i.postimg.cc/nrBHqcQt/IMG-20260213-193014-463-2.jpg" alt="our promise moment" onerror="this.src='https://picsum.photos/id/169/500/350'">
+    <p style="text-align: left;">there are moments in life that change everything — when the universe holds its breath, and time slows to a whisper. for me, that moment was when i asked you to be mine. my hands trembled, my heart raced, and the words i'd rehearsed a thousand times suddenly felt like the most important syllables i'd ever speak. and then you smiled — that smile that reaches deep into my soul and makes everything okay — and you said yes.</p>
+    <p style="text-align: left; margin-top: 12px;">in that single word, you gave me a future. you gave me hope wrapped in affection, a promise sealed with your trust. since that day, i wake up each morning grateful — grateful that out of all the people in this world, you chose me. i carry that memory like a flame, warm and constant, reminding me that love like ours exists. and i'll spend every day of the rest of my life making sure you never doubt that choosing me was the best decision you ever made. 🥺💗</p>
+    <button class="btn" onclick="back()"><i class="fas fa-arrow-left"></i> back</button>
+  </div>
+</div>
+
+<!-- Eyes Page - Completely New & Expanded -->
+<div id="eyes" class="screen">
+  <div class="card">
+    <h2>👀 your beautiful eyes 👀</h2>
+    <img class="premium-image" src="https://i.postimg.cc/rpsMQ9tx/file-000000000944720b8ed93d4d84ae510c.png" alt="her beautiful eyes" onerror="this.src='https://picsum.photos/id/20/500/350'">
+    <button class="btn" onclick="playEyesMusic()"><i class="fas fa-play-circle"></i> play our melody</button>
+    <p style="text-align: left;">🌙✨ they say eyes are windows to the soul, and if that's true, yours reveal a universe i could spend lifetimes exploring. there's a warmth in them that feels like sunrise after a long night — gentle, hopeful, full of promise. when you look at me, i feel seen — truly seen — not just the version of me i show the world, but the quiet parts, the vulnerable parts, the parts i sometimes hide from everyone else.</p>
+    <p style="text-align: left; margin-top: 12px;">i get lost in them, and honestly? i never want to be found. they hold laughter that makes my heart skip, depth that makes me wonder, and a softness that makes me believe in magic. even when miles stretch between us, i close my eyes and i'm there — wrapped in that gaze, feeling at home. your eyes are my favorite view, my constant reminder of why i keep falling, and the reason i believe in forever. 💗</p>
+    <button class="btn" onclick="back()" style="background:#d67a9e;"><i class="fas fa-arrow-left"></i> back</button>
+  </div>
+</div>
+
+<!-- Moments With You Page - Completely New & Expanded -->
+<div id="moments" class="screen">
+  <div class="card">
+    <h2>✨ moments with you ✨</h2>
+    <i class="fas fa-moon-stars" style="font-size: 2.5rem; color: #ff85b3; margin: 10px 0;"></i>
+    
+    <div class="highlight-text" style="text-align: left; margin: 15px 0; background: linear-gradient(135deg, #ffeef5, #ffe0ea);">
+      <p><i class="fas fa-crown"></i> <strong>the way you are — everything</strong><br>you have this quiet strength that amazes me. you handle things with grace, you care without expecting, you love without condition. your kindness isn't loud — it's the gentle kind, the kind that shows up when someone needs it most. you make people feel safe. you make me feel like i can be exactly who i am, no masks, no pretenses. that's rare. that's you. and that's why i'm so deeply, irrevocably in love with you. 💗</p>
+    </div>
+    
+    <div class="highlight-text" style="text-align: left; margin: 15px 0;">
+      <p><i class="fas fa-comment-dots"></i> <strong>midnight whispers that heal</strong><br>when the world gets heavy and silence feels loud, your voice finds me. those late hours when we talk about everything and nothing — dreams we're scared to speak aloud, fears we hide from daylight, silly jokes that make no sense but have us laughing anyway. you've heard my vulnerable side, and you never made me feel small for it. instead, you held space. those conversations aren't just moments — they're anchors, grounding me when i drift. 🌙</p>
+    </div>
+    <div class="highlight-text" style="text-align: left; margin: 15px 0;">
+      <p><i class="fas fa-laugh-beam"></i> <strong>your laugh — my favorite melody</strong><br>i could listen to you laugh for hours and never get tired. it's the sound of pure joy, the kind that bubbles up from somewhere deep and honest. it's the soundtrack to my happiest memories. when you laugh, everything feels lighter, like the weight of the world lifts just a little. i find myself doing silly things just to hear it — and it's always worth it. 💕</p>
+    </div>
+    <div class="highlight-text" style="text-align: left; margin: 15px 0;">
+      <p><i class="fas fa-heartbeat"></i> <strong>the quiet that speaks volumes</strong><br>we don't always need words. sometimes it's just knowing you're there, on the other side of a screen or miles away, and feeling connected anyway. a shared silence, a simple "thinking of you" text, a moment where our minds meet without explanation. that understanding — that we don't have to prove anything, that we just exist together — that's a love i never knew i needed until you. 🥺</p>
+    </div>
+    <div class="highlight-text" style="text-align: left; margin: 15px 0;">
+      <p><i class="fas fa-cloud-moon"></i> <strong>building tomorrows, one day at a time</strong><br>we paint pictures of a future where distance is just a memory. we talk about the small things — mornings together, cooking badly but laughing through it, quiet evenings where we don't have to say goodbye. those dreams keep me going. they remind me that every day apart is a day closer to being together. and when that day comes, i'm going to hold you and never let go. 💗</p>
+    </div>
+    <p style="margin-top: 10px; font-style: italic;">you've become the most beautiful part of my story, and i'm so excited for all the chapters we haven't written yet. 🤌🏻</p>
+    <button class="btn" onclick="back()"><i class="fas fa-arrow-left"></i> back</button>
+  </div>
+</div>
+
+<!-- Last 7 Minutes Page - Completely New & Expanded -->
+<div id="last" class="screen">
+  <div class="card">
+    <h2>⏳ 7 minutes with you ⏳</h2>
+    <p style="text-align:center; font-size:0.75rem;">✨ the last 7 minutes replay the most beautiful memories ✨</p>
+    <div class="timer-bar-premium"><div class="timer-progress" id="timerProgress"></div></div>
+    <div class="video-container">
+      <video id="memoryVideo" playsinline preload="metadata">
+        <source src="https://golden-dr4gon.github.io/Video/My_Last_7_Minutes_shorts_dudemovie_life_pradeepranganathan_mamithabaiju_tamilsong_ytshorts_1080P.mp4" type="video/mp4">
+      </video>
+      <div class="video-controls">
+        <button onclick="toggleVideoPlay()"><i class="fas fa-play"></i> Play</button>
+        <button onclick="muteVideo()"><i class="fas fa-volume-up"></i> Mute</button>
+      </div>
+    </div>
+    <div class="memory-text-premium" id="memoryCaption">💭 the first time my heart knew... 💭</div>
+    <p style="font-size:0.8rem; margin-top:16px; text-align: left;">if i had just 7 minutes left in this world, i wouldn't waste them on regrets or goodbyes. i'd spend them exactly like this — with you, in the echo of our memories. i'd replay your laugh, the way your voice softens when you say my name, the comfort of knowing someone in this world truly sees me. you'd be my last thought, my final breath, my eternal heartbeat. because loving you isn't something i do — it's who i am. and even in my last moments, i'd be grateful that i got to love you at all. 💗🥺</p>
+    <button class="btn" onclick="finalScreen()"><i class="fas fa-heart"></i> forever yours</button>
+  </div>
+</div>
+
+<!-- Final Screen - Completely New & Expanded -->
+<div id="final" class="screen">
+  <div class="card">
+    <h2>💗 eternally yours 💗</h2>
+    <i class="fas fa-infinity" style="font-size: 2.5rem; color: #ff6b9d; margin: 15px 0;"></i>
+    <p style="text-align: left;">this isn't goodbye — it's a promise. a promise that no matter how many miles stretch between us, no matter how many days pass, my heart will always find its way back to you. you've changed me in ways i didn't know i needed. you've shown me what it feels like to be truly understood, to be loved without conditions, to belong somewhere.</p>
+    <p style="text-align: left; margin-top: 12px;">distance is just a test, and we're passing with every sunrise, every late-night call, every moment we choose each other across the space that separates us. one day, i'll close that distance forever. until then, i'll carry you with me — in my thoughts, in my dreams, in every beat of my heart.</p>
+    <p style="text-align: left; margin-top: 12px;">you are my home, my peace, my greatest adventure. and this? this is just the beginning of everything we'll become. thank you for being you. thank you for choosing me. thank you for existing in a way that makes my world brighter.</p>
+    <p style="text-align: left; margin-top: 12px;">with all my heart, forever and always,<br>the one who's counting down the days until i hold you. 🥺🤌🏻💗</p>
+    <button class="btn" onclick="restartExperience()"><i class="fas fa-redo-alt"></i> relive the magic</button>
+  </div>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://golden-dr4gon.github.io/song/nee-eniku-bhoomi.mp3" type="audio/mpeg">
+</audio>
+<audio id="eyesMusic" preload="auto">
+  <source src="https://golden-dr4gon.github.io/kanne-kanmaniyee/ReelAudio-6471.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const startDate = new Date('2025-12-25T00:00:00');
+  
+  function updateTogetherCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    const daysEl = document.getElementById('daysCount');
+    const hoursEl = document.getElementById('hoursCount');
+    const minsEl = document.getElementById('minutesCount');
+    const secsEl = document.getElementById('secondsCount');
+    if(daysEl) daysEl.innerText = days;
+    if(hoursEl) hoursEl.innerText = hours;
+    if(minsEl) minsEl.innerText = minutes;
+    if(secsEl) secsEl.innerText = seconds;
+  }
+
+  let videoElement = null;
+  function toggleVideoPlay() {
+    if(videoElement) {
+      if(videoElement.paused) videoElement.play().catch(e=>console.log);
+      else videoElement.pause();
+    }
+  }
+  function muteVideo() {
+    if(videoElement) videoElement.muted = !videoElement.muted;
+  }
+
+  function createHeart() {
+    const container = document.getElementById('heartContainer');
+    if (!container) return;
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    const hearts = ['💖', '💗', '💕', '💓', '🌸', '🌹', '💞', '💘', '🥺', '🤌🏻', '✨', '🌙'];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.fontSize = (Math.random() * 24 + 14) + 'px';
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.animationDuration = Math.random() * 7 + 5 + 's';
+    heart.style.opacity = Math.random() * 0.6 + 0.4;
+    container.appendChild(heart);
+    setTimeout(() => { if(heart && heart.remove) heart.remove(); }, 11000);
+  }
+  let heartInterval;
+  function startHearts() { if(heartInterval) clearInterval(heartInterval); heartInterval = setInterval(() => createHeart(), 380); }
+
+  // Completely new, expanded letter content
+  const letterContent = `My Dearest Kunjaah,
+
+i've been trying to write this for days, searching for words that can hold even a fraction of what you mean to me. but how do you capture the ocean in a jar? how do you describe the feeling of sunlight after a long winter? i don't know if words can do justice to what you are to me, but i'll try anyway. because you deserve to know, every single day, just how much you're loved.
+
+before you, my world was in shades of gray. i was going through motions, laughing when expected, smiling when required. but then you came — like a melody i didn't know i'd been waiting for. suddenly, everything had color. the mundane became magical. a simple text from you could turn my worst day into something bearable. your voice became my favorite sound, the one i crave when silence feels too heavy.
+
+do you know what i love about you? it's not one thing — it's everything. the way you think, with a mind that sees beauty where others see ordinary. the way you care — not just about me, but about people, about the world, about making things better just by being in them. the way you laugh, like the universe conspired to create the most joyful sound possible. the way you say my name, like it means something special, like it belongs to you.
+
+i love the quiet moments with you — when we don't need to fill silence because just existing together is enough. i love the loud moments, when we're laughing so hard we can't breathe, when time disappears and all that exists is us, right here, right now. i love the way you challenge me to be better, not by demanding, but by simply being you — setting a standard of kindness and authenticity that inspires me every day.
+
+and yes, i miss you. i miss you in ways that ache, in ways that make me count hours until we can talk again. i miss the sound of your voice in my ear, the comfort of knowing you're just a call away, the feeling of being understood without having to explain. but here's what i've realized: missing you is just another form of loving you. every moment i spend thinking about you, every second i wish you were here — that's love taking shape, crossing distances, defying everything that tries to keep us apart.
+
+they say distance makes the heart grow fonder. but with you, my heart hasn't just grown fonder — it's grown whole. you've filled spaces i didn't even know were empty. you've shown me what it feels like to be truly seen, truly valued, truly loved. and for that, i will spend every day of the rest of my life being grateful.
+
+one day, the miles won't matter. one day, i'll close this distance and hold you so tight that you'll feel every heartbeat i've saved for you. one day, we'll laugh about how hard it was, how long we waited, how worth it every second was. until then, i'll keep falling for you. i'll keep missing you. i'll keep loving you with everything i have — which, as it turns out, is everything i am.
+
+you are my favorite person, my safe place, my reason to believe in magic. you are the best thing that has ever happened to me, and i promise to spend forever making sure you know it.
+
+with all my heart, and then some,
+💌 the one who loves you more with every passing moment 🥺🤌🏻💗`;
+
+  let timeInterval;
+  function updateIndianTime() {
+    const now = new Date();
+    const optionsDate = { timeZone: 'Asia/Kolkata', weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const optionsTime = { timeZone: 'Asia/Kolkata', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    const dateStr = now.toLocaleString('en-IN', optionsDate);
+    const timeStr = now.toLocaleString('en-IN', optionsTime);
+    const dayDateEl = document.getElementById('dayDateDisplay');
+    const indianTimeEl = document.getElementById('indianTimeDisplay');
+    if(dayDateEl) dayDateEl.innerHTML = `🌸 ${dateStr} 🌸`;
+    if(indianTimeEl) indianTimeEl.innerHTML = `🕰️ ${timeStr} IST`;
+    updateTogetherCounter();
+  }
+  
+  function startTimeWidget() { updateIndianTime(); if(timeInterval) clearInterval(timeInterval); timeInterval = setInterval(updateIndianTime, 1000); }
+  function stopTimeWidget() { if(timeInterval) clearInterval(timeInterval); }
+
+  let captionInterval = null;
+  const captions = ["💭 the moment my heart chose you...", "🌸 your presence — my greatest comfort", "🌙 dreaming of the day we're together", "💕 the day everything made sense", "✨ you, in every beautiful memory", "🥺 counting down until i hold you"];
+  let capIndex = 0;
+  function startCaptionRotation() {
+    if(captionInterval) clearInterval(captionInterval);
+    captionInterval = setInterval(() => {
+      capIndex = (capIndex + 1) % captions.length;
+      const capEl = document.getElementById('memoryCaption');
+      if(capEl) capEl.innerHTML = captions[capIndex];
+    }, 7000);
+  }
+  function stopCaptionRotation() { if(captionInterval) { clearInterval(captionInterval); captionInterval = null; } }
+
+  function typeLetterEffect() {
+    const el = document.getElementById("letterText");
+    if (!el) return;
+    el.innerHTML = "";
+    let i = 0;
+    function addChar() { if (i < letterContent.length) { el.innerHTML += letterContent[i]; i++; setTimeout(addChar, 12); } }
+    addChar();
+  }
+
+  function checkPassword() {
+    let inp = document.getElementById("pass").value.trim();
+    if (inp === "25" || inp.toLowerCase() === "kunjah") {
+      document.getElementById("password").style.display = "none";
+      document.getElementById("loading").style.display = "flex";
+      let bg = document.getElementById("bgMusic");
+      bg.volume = 0.3;
+      bg.play().catch(e=>console.log);
+      startHearts();
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("welcomePopup").style.display = "flex";
+      }, 2000);
+    } else { alert("💗 hmm... try '25' or 'kunjah' beautiful 💗"); }
+  }
+
+  function closeCelebrationAndShowWelcome() {
+    document.getElementById("welcomePopup").style.display = "flex";
+  }
+
+  function enterMenu() {
+    document.getElementById("welcomePopup").style.display = "none";
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("menu").classList.add("active");
+    startTimeWidget();
+    let bg = document.getElementById("bgMusic");
+    if (bg.paused) bg.play().catch(e=>console.log);
+  }
+
+  function openPage(pageId) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+    if (pageId === "letter") typeLetterEffect();
+    if (pageId === "last") {
+      let bg = document.getElementById("bgMusic");
+      if (!bg.paused) bg.pause();
+      startCaptionRotation();
+      const prog = document.getElementById('timerProgress');
+      if (prog) { prog.style.animation = 'none'; prog.offsetHeight; prog.style.animation = 'countdown 7s linear forwards'; }
+      if(videoElement) videoElement.play().catch(e=>console.log);
+    } else { 
+      stopCaptionRotation();
+      if (pageId !== "eyes") { let bg = document.getElementById("bgMusic"); if (bg.paused && pageId !== "final") bg.play().catch(e=>{}); }
+      if(videoElement && !videoElement.paused) videoElement.pause();
+    }
+    if (pageId === "eyes") { let bg = document.getElementById("bgMusic"); if (!bg.paused) bg.pause(); }
+    else { let eyes = document.getElementById("eyesMusic"); if (!eyes.paused) eyes.pause(); }
+  }
+
+  function back() {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("menu").classList.add("active");
+    stopCaptionRotation();
+    startTimeWidget();
+    let bg = document.getElementById("bgMusic");
+    if (bg.paused) bg.play().catch(e=>{});
+    let eyes = document.getElementById("eyesMusic");
+    if (!eyes.paused) eyes.pause();
+    if(videoElement && !videoElement.paused) videoElement.pause();
+  }
+
+  function playEyesMusic() {
+    let bg = document.getElementById("bgMusic");
+    let eyes = document.getElementById("eyesMusic");
+    bg.pause();
+    eyes.currentTime = 0;
+    eyes.play().catch(e=>console.log);
+  }
+
+  function finalScreen() {
+    stopCaptionRotation();
+    let eyes = document.getElementById("eyesMusic");
+    if (!eyes.paused) eyes.pause();
+    let bg = document.getElementById("bgMusic");
+    if (bg.paused) bg.play().catch(e=>{});
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("final").classList.add("active");
+    if(videoElement && !videoElement.paused) videoElement.pause();
+  }
+
+  function restartExperience() {
+    stopCaptionRotation();
+    stopTimeWidget();
+    let bg = document.getElementById("bgMusic");
+    let eyes = document.getElementById("eyesMusic");
+    bg.pause(); bg.currentTime = 0;
+    eyes.pause(); eyes.currentTime = 0;
+    document.getElementById("password").style.display = "flex";
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("welcomePopup").style.display = "none";
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById("pass").value = "";
+    const container = document.getElementById("heartContainer");
+    if(container) container.innerHTML = "";
+    startHearts();
+    if(videoElement) { videoElement.pause(); videoElement.currentTime = 0; }
+  }
+
+  window.addEventListener('load', () => {
+    let bg = document.getElementById("bgMusic");
+    bg.volume = 0.3;
+    startHearts();
+    videoElement = document.getElementById('memoryVideo');
+  });
+</script>
+</body>
+</html>
